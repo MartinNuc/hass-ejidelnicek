@@ -7,9 +7,11 @@ assert that number never reaches the serialised diagnostics output.
 
 from __future__ import annotations
 
+import datetime
 import json
 import re
 
+import pytest
 from aioresponses import aioresponses
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
@@ -34,11 +36,18 @@ _LOGIN_OK = "ejidelnicek.setJidelnicek({})"
 # never appear ANYWHERE in the serialised diagnostics, unique_id included).
 SENTINEL_USERNAME = "zzz_sentinel_diner_username_zzz"
 
-# No freezer here: the diagnostics content asserted below (redaction, meal
-# type names, day counts, the static date range) does not depend on "today",
-# and freezing time after `hass_client`'s access token is minted (during
-# fixture setup, at the real wall-clock time) would move the clock far
-# enough past the token's 30-minute lifetime to make the API call 401.
+# The fixture's published days are in September 2026, and the coordinator
+# only fetches order and diner data for today or later. Without a pinned clock
+# no authenticated fetch happens once those days are past, and the diner
+# assertions below fail. This is autouse so it runs before `hass_client`
+# mints its access token: freezing after minting would put the token's
+# timestamps on the wrong side of the frozen clock and make the API call 401.
+SUNDAY = datetime.datetime(2026, 9, 13, 12, 0, tzinfo=datetime.UTC)
+
+
+@pytest.fixture(autouse=True)
+def _pin_clock_to_the_fixture_week(freezer):
+    freezer.move_to(SUNDAY)
 
 
 async def _setup_with_credentials(hass: HomeAssistant) -> MockConfigEntry:

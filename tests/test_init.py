@@ -16,6 +16,7 @@ actual ``EjidelnicekConfigFlow``, not a stand-in.
 
 from __future__ import annotations
 
+import datetime
 import re
 from datetime import timedelta
 
@@ -63,8 +64,13 @@ async def test_setup_retries_when_the_canteen_is_unreachable(hass: HomeAssistant
     assert entry.state is ConfigEntryState.SETUP_RETRY
 
 
-async def test_setup_starts_reauth_when_credentials_are_rejected(hass: HomeAssistant) -> None:
+async def test_setup_starts_reauth_when_credentials_are_rejected(
+    hass: HomeAssistant, freezer
+) -> None:
     """Rejected credentials must trigger reauth, not an endless retry loop."""
+    # Only today-or-later days get an authenticated fetch; pin the clock inside
+    # the fixture's published week so the rejected login is actually reached.
+    freezer.move_to(datetime.datetime(2026, 9, 13, 12, 0, tzinfo=datetime.UTC))
     entry = MockConfigEntry(
         domain=DOMAIN,
         data={CONF_BASE_URL: BASE, CONF_USERNAME: "u", CONF_PASSWORD: "p"},
