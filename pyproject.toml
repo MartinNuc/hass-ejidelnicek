@@ -16,6 +16,9 @@ testpaths = ["tests"]
 [dependency-groups]
 dev = [
     "aioresponses",
-    "pytest-homeassistant-custom-component",
+    # Pinned: newer releases need Python >= 3.14, and an unpinned install on
+    # 3.13 backtracks to a 2023 release that cannot build. This one ships
+    # HA 2026.2.3, matching the `homeassistant` minimum in hacs.json.
+    "pytest-homeassistant-custom-component==0.13.316",
     "ruff",
 ]
