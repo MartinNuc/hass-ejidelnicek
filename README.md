@@ -1,4 +1,4 @@
-<img src="brands/custom_integrations/ejidelnicek/logo.png" alt="E-jídelníček" height="72">
+<img src="https://raw.githubusercontent.com/MartinNuc/hass-ejidelnicek/main/custom_components/ejidelnicek/brand/logo.png" alt="E-jídelníček" height="72">
 
 # E-jídelníček for Home Assistant
 
@@ -11,19 +11,6 @@ published by the **E-jídelníček** system, at any deployment of the form
 > **Not compatible** with `skolnijidelna.online` or `e-jidelnicek.cz`. Despite
 > the similar name, those are different products with a different API; this
 > integration does not support them.
-
-## A note on the icon
-
-HACS reads brand assets shipped inside the integration, at
-`custom_components/ejidelnicek/brand/`, so the icon shows up in HACS as soon
-as the integration is installed.
-
-Home Assistant's own *Devices & Services* page is separate: it takes icons
-from the central [home-assistant/brands](https://github.com/home-assistant/brands)
-repository, so it shows a placeholder there until this artwork is accepted
-upstream. That is expected and does not indicate a broken install. The same
-assets, laid out the way that repository expects, plus submission
-instructions, are in [`brands/`](brands/).
 
 ## What you get
 
@@ -74,7 +61,20 @@ them rather than publish a wrong number.
 
 ## Installation
 
-### HACS (recommended)
+Requires Home Assistant 2026.2 or newer.
+
+### Marketplace (Home Assistant 2026.11 and newer)
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MartinNuc&repository=hass-ejidelnicek&category=integration)
+
+Click the badge above. Home Assistant offers to add this repository as a
+custom repository (this needs the Marketplace's GitHub connection) and then
+opens it, where you can install it. Updates appear as regular update
+entities, and Home Assistant raises a repair with a restart button when one
+needs a restart.
+
+<!-- ha-marketplace:exclude-start -->
+### HACS (Home Assistant before 2026.11)
 
 1. In HACS, open the three-dot menu → **Custom repositories**.
 2. Add this repository's URL, category **Integration**.
@@ -86,11 +86,14 @@ them rather than publish a wrong number.
 1. Copy the `custom_components/ejidelnicek` folder from this repository into
    your Home Assistant config's `custom_components` folder.
 2. Restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Setup
 
-Go to **Settings → Devices & services → Add integration**, search for
-"E-jídelníček", and enter:
+[![Open your Home Assistant instance and start setting up E-jídelníček.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ejidelnicek)
+
+Click the badge, or go to **Settings → Devices & services → Add
+integration** and search for "E-jídelníček". Then enter:
 
 - **Canteen address** -- any of the following are accepted:
   - a bare host, e.g. `your-school.example.cz`

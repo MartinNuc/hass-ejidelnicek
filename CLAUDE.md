@@ -8,9 +8,15 @@ from the **E-jídelníček** system. Generic across schools, and read-only.
 - **Commit directly to `main`.** No feature branch, no PR, unless the change
   is large enough that you want a review checkpoint — ask first in that case.
 - Push to `origin` when the work is done and the suite is green.
-- Releases are git tags (`vX.Y.Z`) plus a GitHub release; HACS installs from
-  those. Bump `custom_components/ejidelnicek/manifest.json` `version` to match
-  the tag in the same commit, or HACS and the manifest will disagree.
+- Releases are git tags (`vX.Y.Z`) plus a **published GitHub release** (a tag
+  alone does not count); the Home Assistant Marketplace (built in since HA
+  2026.11, formerly HACS) installs from those. Bump
+  `custom_components/ejidelnicek/manifest.json` `version` to match the tag in
+  the same commit, or the Marketplace and the manifest will disagree.
+- Marketplace packaging: `hacs.json` at the root, brand art only in
+  `custom_components/ejidelnicek/brand/` (regenerate with `tools/brand/`),
+  translations only in `translations/` (no `strings.json`). Both the HACS
+  action and hassfest in `validate.yml` must pass without `ignore`.
 
 ## Invariants — do not break these
 

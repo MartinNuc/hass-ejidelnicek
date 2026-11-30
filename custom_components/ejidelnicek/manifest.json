@@ -1,6 +1,9 @@
 {
   "domain": "ejidelnicek",
   "name": "E-jídelníček",
+  "categories": [
+    "productivity_information.calendars_todos"
+  ],
   "codeowners": [
     "@MartinNuc"
   ],
